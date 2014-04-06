@@ -87,10 +87,15 @@ There are more examples on tutorial section.
 ### Common Steps
 For build a Tatala RPC, need to three steps:
 * Real Server Logic and socket server class
+
 Real business logic codes, which run in server side. Socket server deploys server logic, and listens for client.
+
 * Tatala Proxy
+
 It is the agency between client and server Logic. The codes run in both of client and server side.
+
 * Client
+
 Who is service consumer sent request to socket server proxy and receive response from proxy. The codes run in client side.
 
 Let’s go through all steps.
@@ -138,7 +143,7 @@ public class TestClientProxy {
 	public String sayHello(int Id, String name) {
 		TransferObjectFactory transferObjectFactory = new TransferObjectFactory("test1", true);
 		StandardTransferObject to = transferObjectFactory.createTransferObject();
-	        to.setCalleeClass("com.qileyuan.tatala.example.proxy.TestServerProxy");
+		to.setCalleeClass("com.qileyuan.tatala.example.proxy.TestServerProxy");
 		to.setCalleeMethod("sayHello");
 		to.registerReturnType(TransferObject.DATATYPE_STRING);
 		to.putInt("Id", Id);
@@ -171,7 +176,7 @@ Create client, which send request to client proxy and receive response from prox
 ```java
 public class TestClient {
 	public static void main(String[] args) throws Exception {
-                TestClientProxy manager = new TestClientProxy();
+		TestClientProxy manager = new TestClientProxy();
 		int Id = 18;
 		String name = "JimT";
 		String result = manager.sayHello(Id, name);
@@ -308,45 +313,76 @@ In client side, put method signature into transfer object, tatala convert transf
 Following is conversion protocol.
 
 Client -> Server
+
 Normal:
+
 TatalaFlag+Flag+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+name+value]+[type+name+value]+[...] )
 
 Compress:
+
 TatalaFlag+Flag+UnCompressLength+CompressLength+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+name+value]+[type+name+value]+[...] )
 
 Wrapper: (if value is wrapper class)
+
 BLength+WCLASS+[value]+[value]+[...]
 
+
 Server -> Client (server return)
+
 Normal:
+
 Flag+BLength+ReturnType+ReturnValue
+
 Compress:
+
 Flag+UnCompressLength+CompressLength+BLength+ReturnType+ReturnValue
 
 
 NewTransferObject (remove parameter name)
+
 Client -> Server
+
 Normal:
+
 TatalaFlag+Flag+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+value]+[type+value]+[...] )
+
 Compress:
+
 TatalaFlag+Flag+UnCompressLength+CompressLength+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+value]+[type+value]+[...] )
 
+
 **Notes:**
+
 TatalaFlag: just claim this request is tatala request
+
 Flag: compress = 1; servercall = 1 << 1; longconnection = 1 << 2; NewTOVersion = 1 << 3; (if it is NewTransferObject)
+
 blength: whole byte array length
+
 class: callee class full name (package and classname)
+
 method: callee method name
+
 returntype: return data type
+
 returnvalue: return data
-compressflag: compress flag tell server need compress return data.
+
+compressflag: compress flag tell server need compress return data
+
 type: this input parameter type
+
 name: this input parameter name
+
 value: this input parameter value
+
 uncompresslength: byte array length before compress
+
 compresslength: byte array length after compress
+
 compressdata: compressed data using zlib
+
 wclass: wrapper class full name
+
 ## Support Type
 Supported parameter and return type table
 
@@ -373,6 +409,7 @@ WrapperClass	Y	Y
 
 ## Other Notes
 Require JDK1.7, because using Java AIO.
+
 Third part libs include XSteam and Log4j.
 ## License
 This library is distributed under Apache License Version 2.0
