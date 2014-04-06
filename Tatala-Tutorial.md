@@ -386,26 +386,29 @@ wclass: wrapper class full name
 ## Support Type
 Supported parameter and return type table
 
-	Java	C#
-bool	Y	Y
-byte	Y	Y
-short	Y	Y
-chat	Y	Y
-int	Y	Y
-long	Y	Y
-float	Y	Y
-double	Y	Y
-Date	Y	Y
-String	Y	Y
-byte[]	Y	Y
-int[]	Y	Y
-long[]	Y	Y
-float[]	Y	Y
-double[]	Y	Y
-String[]	Y	Y
-Serializable	Y	N
-WrapperClass	Y	Y
-		
+<table>
+<tbody>
+<tr><td><em>Type</em></td><td><em>Java</em></td><td><em>C#</em></td></tr>
+<tr><td>bool</td><td>Y</td><td>Y</td></tr>
+<tr><td>byte</td><td>Y</td><td>Y</td></tr>
+<tr><td>short</td><td>Y</td><td>Y</td></tr>
+<tr><td>chat</td><td>Y</td><td>Y</td></tr>
+<tr><td>int</td><td>Y</td><td>Y</td></tr>
+<tr><td>long</td><td>Y</td><td>Y</td></tr>
+<tr><td>float</td><td>Y</td><td>Y</td></tr>
+<tr><td>double</td><td>Y</td><td>Y</td></tr>
+<tr><td>Date</td><td>Y</td><td>Y</td></tr>
+<tr><td>String</td><td>Y</td><td>Y</td></tr>
+<tr><td>byte[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>int[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>long[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>float[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>double[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>String[]</td><td>Y</td><td>Y</td></tr>
+<tr><td>Serializable</td><td>Y</td><td>N</td></tr>
+<tr><td>WrapperClass</td><td>Y</td><td>Y</td></tr>
+</tbody>
+</table>
 
 ## Other Notes
 Require JDK1.7, because using Java AIO.
