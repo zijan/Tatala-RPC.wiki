@@ -12,6 +12,7 @@ Right now, there are Tatala-Java (client & server) and Tatala-client-csharp avai
 * Support multi thread on both client and server side
 * Support synchronous or asynchronous method call
 * Support compression for big content
+* Support server push message to client
 * Can use for cross-language RPC, high performance cache server, distributed message service, MMO game server……
 
 ## Get Started
