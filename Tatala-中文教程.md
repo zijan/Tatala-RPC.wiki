@@ -81,6 +81,17 @@ controller.xml
   </connection>
 </connections>
 ```
+在配置一个tatala.properties
+```properties
+####### Server #######
+Server.Socket.listenPort=10001
+Server.Socket.poolSize=10
+
+####### Client #######
+#Client.ServerTarget=Local
+Client.ServerTarget=Socket
+Client.Socket.poolSize=10
+```
 这就是所有代码和配置对于建立一个Tatala RPC，是不是很简单？
 
 更多例子请看教程。
