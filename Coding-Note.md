@@ -7,6 +7,5 @@ Refactor:
 * Remove controller.xml and tatala.properties (done)
 * Remove proxy class in demo code
 * Change the way of default proxy call
-* Remove Wrapper class ?
 * Add package for exception (done)
 
