@@ -5,7 +5,7 @@ Refactor:
 * _Remove short connection anymore (done)_
 * _Add package for exception (done)_
 * _Remove controller.xml and tatala.properties (done)_
+* _Change the way of default proxy call (done)_
 * Remove StandardTransferObject
 * Remove proxy class in demo code
-* Change the way of default proxy call
 * ERROR [AioReceiveHandler:37] - Receive error: 指定的网络名不再可用。
