@@ -7,5 +7,5 @@ Refactor:
 * _Remove controller.xml and tatala.properties (done)_
 * _Change the way of default proxy call (done)_
 * _Change MappedTransferObject and OrderedTransferObject (done)_
-* Remove proxy class in demo code
-* ERROR [AioReceiveHandler:37] - Receive error: 指定的网络名不再可用。
+* _Remove proxy class in demo code (done)_
+* _ERROR [AioReceiveHandler:37] - Receive error: 指定的网络名不再可用。 (done)_
