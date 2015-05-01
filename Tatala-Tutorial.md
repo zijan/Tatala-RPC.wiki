@@ -118,7 +118,7 @@ Build Tatala client proxy.
 ```java
 public class ExampleClientProxy {
 	public String sayHello(int Id, String name) {
-                TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
+		TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
 		TransferObject to = transferObjectFactory.createTransferObject();
 		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
 		to.setCalleeMethod("sayHello");
@@ -165,14 +165,14 @@ to.putSerializable("account", account);
 ### Wrapper Class
 For performance concern, we can use wrapper class instead of serializable object. That is user-defined object, convert data into byte array manually.
 ```java
-TestAccountWrapper accountWrapper = new TestAccountWrapper(account);
+AccountWrapper accountWrapper = new AccountWrapper(account);
 to.putWrapper("account", accountWrapper);
 ```
-TestAccountWrapper class contain customization object - TestAccount.
+AccountWrapper class contain customization object - Account.
 ```java
-public class TestAccountWrapper implements TransferObjectWrapper {
-	private TestAccount account;
-	public TestAccountWrapper(TestAccount account) {
+public class AccountWrapper implements TransferObjectWrapper {
+	private Account account;
+	public AccountWrapper(Account account) {
 		this.account = account;
 	}
 	public int getLength(){
@@ -203,7 +203,7 @@ getObjectWrapper - convert byte array back to customization object
 Tatala supports asynchronous call in client side proxy. If we need return object, we can get it from future object.
 ```java
 to.setAsynchronous(true);
-Future<TestAccountWrapper> future = (Future<TestAccountWrapper>) ServerExecutor.execute(to);
+Future<AccountWrapper> future = (Future<AccountWrapper>) ServerExecutor.execute(to);
 accountWrapper = future.get();
 ```
 ### Compress
@@ -214,22 +214,21 @@ to.setCompress(true);
 ### Default Server Proxy
 In client side, we put callee class name and callee method name into transfer object. The callee is server side prox, it is executed by reflection. Server side proxy calls real service code. If we don’t want to execute server proxy in reflection way, we can create a server proxy extends DefaultProxy and register our proxy into server before start in server main class.
 
-Add some code on TestServer.
+Add some code on ExampleServer.
 ```java
-DefaultProxy defaultProxy = new TestDefaultProxy();
+DefaultProxy defaultProxy = new ExampleDefaultProxy();
 server.registerProxy(defaultProxy);
 server.start();
 ```
 TestDefaultProxy.java
 ```java
-public class TestDefaultProxy extends DefaultProxy{
-	private TestManager manager = new TestManagerImpl();
-		public Object execute(TransferObject abstractto){
-		StandardTransferObject to = (StandardTransferObject)abstractto;
+public class ExampleDefaultProxy extends DefaultProxy{
+	private ExampleManager manager = new ExampleManagerImpl();
+	public Object execute(TransferObject to){
 		String calleeMethod = to.getCalleeMethod();
 		if(calleeMethod.equals("sayHello")){
-			int Id = to.getInt("Id");
-			String name = to.getString("name");
+			int Id = to.getInt();
+			String name = to.getString();
 			String result = manager.sayHello(Id, name);
 			return result;
 		}
@@ -237,20 +236,8 @@ public class TestDefaultProxy extends DefaultProxy{
 	}
 }
 ```
-### NewTransferObject
-Create NewTransferObject instead of StandardTransferObject, let you ignore parameter name, just put parameters value without name, get parameters orderly on server side. That can reduce transmission data length. Recommend!
-```java
-//StandardTransferObject to = transferObjectFactory.createTransferObject();
-NewTransferObject newto = transferObjectFactory.createNewTransferObject();
-newto.setCalleeMethod("sayHello");
-newto.registerReturnType(NewTransferObject.DATATYPE_STRING);
-newto.putInt(Id);
-newto.putString(name);
-Object resultObj = ServerExecutor.execute(newto);
-String result = (String) resultObj;
-```
 ### Without Proxy
-If you feel it’s boring about writing proxy class. Tatala support create RPC without any client and server proxy. It base on Java dynamic proxy. So performance is slight bad, and don’t support wrapper class and Tatala-client-csharp.
+If you feel it’s boring about writing proxy class. Tatala support create RPC without any client and server proxy. It base on Java dynamic proxy. So performance is slight bad, and don’t support wrapper class, protobuf and Tatala-client-csharp.
 
 Just look up the first example EasyClient on Get Started section.
 
@@ -283,79 +270,6 @@ server.registerSessionFilter(filter);
 ## Protocol
 In client side, put method signature into transfer object, tatala convert transfer object into byte array and send to server. In server side, convert byte array into transfer object that content method signature, like callee class, method name, arguments and return type. Tatala executor loads that information and invokes that target method.
 
-Following is conversion protocol.
-
-Client -> Server
-
-Normal:
-
-TatalaFlag+Flag+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+name+value]+[type+name+value]+[...] )
-
-Compress:
-
-TatalaFlag+Flag+UnCompressLength+CompressLength+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+name+value]+[type+name+value]+[...] )
-
-Wrapper: (if value is wrapper class)
-
-BLength+WCLASS+[value]+[value]+[...]
-
-
-Server -> Client (server return)
-
-Normal:
-
-Flag+BLength+ReturnType+ReturnValue
-
-Compress:
-
-Flag+UnCompressLength+CompressLength+BLength+ReturnType+ReturnValue
-
-
-NewTransferObject (remove parameter name)
-
-Client -> Server
-
-Normal:
-
-TatalaFlag+Flag+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+value]+[type+value]+[...] )
-
-Compress:
-
-TatalaFlag+Flag+UnCompressLength+CompressLength+BLength+CLASS+METHOD+ReturnType+CompressFlag+([type+value]+[type+value]+[...] )
-
-
-**Notes:**
-
-TatalaFlag: just claim this request is tatala request
-
-Flag: compress = 1; servercall = 1 << 1; longconnection = 1 << 2; NewTOVersion = 1 << 3; (if it is NewTransferObject)
-
-blength: whole byte array length
-
-class: callee class full name (package and classname)
-
-method: callee method name
-
-returntype: return data type
-
-returnvalue: return data
-
-compressflag: compress flag tell server need compress return data
-
-type: this input parameter type
-
-name: this input parameter name
-
-value: this input parameter value
-
-uncompresslength: byte array length before compress
-
-compresslength: byte array length after compress
-
-compressdata: compressed data using zlib
-
-wclass: wrapper class full name
-
 ## Support Type
 Supported parameter and return type table
 
@@ -379,6 +293,7 @@ Supported parameter and return type table
 <tr><td>double[]</td><td>Y</td><td>Y</td></tr>
 <tr><td>String[]</td><td>Y</td><td>Y</td></tr>
 <tr><td>Serializable</td><td>Y</td><td>N</td></tr>
+<tr><td>Protobuf</td><td>Y</td><td>Y</td></tr>
 <tr><td>WrapperClass</td><td>Y</td><td>Y</td></tr>
 </tbody>
 </table>
@@ -386,7 +301,7 @@ Supported parameter and return type table
 ## Other Notes
 Require JDK1.7, because using Java AIO.
 
-Third part libs include XSteam and Log4j.
+Third part libs include Protobuf and Log4j.
 ## License
 This library is distributed under Apache License Version 2.0
 ## Contact
