@@ -267,6 +267,101 @@ AioSocketServer server = new AioSocketServer(listenPort, poolSize);
 MyFilter filter = new MyFilter();
 server.registerSessionFilter(filter);
 ```
+## Return Runtime Exception
+In some case, server need to throw exception and return exception to client. Client can catch that exception and rollback transaction.
+
+Create ExampleReturnException extends TatalaRollbackException
+```java
+public class ExampleReturnException extends TatalaRollbackException{
+	private static final long serialVersionUID = 1L;
+	public ExampleReturnException() {
+		super();
+	}
+	public ExampleReturnException(String msg) {
+		super(msg);
+	}
+}
+```
+
+Create a method on ExampleManagerImpl
+```java
+	public void exceptionCall(int Id) {
+		if(Id < 0){
+			throw new ExampleReturnException("Server error: id < 0");
+		}
+	}
+```
+
+ExampleServerProxy
+```java
+	public void exceptionCall(TransferObject to) {
+		int Id = to.getInt();
+		manager.exceptionCall(Id);
+	}
+```
+
+Client
+```java
+	public void returnExceptionTest() {
+		TransferObject to = transferObjectFactory.createTransferObject();
+		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+		to.setCalleeMethod("exceptionCall");
+		to.putInt(-1);
+		to.registerReturnType(TransferObject.DATATYPE_VOID);
+		ServerExecutor.execute(to);
+	}
+```
+TatalaRollbackException is RuntimeException, so it's optional to try-catch return exception on client side. Make life more easy.
+## Google Protocol Buffer
+Since tatala support byte array, so we can use Protobuf as object serializing solution, instead of Serializable and WrapperClass.
+
+Client Proxy.
+```java
+	public Account getAccountProto (Account account) throws InvalidProtocolBufferException{
+		TransferObject to = transferObjectFactory.createTransferObject();
+		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+		to.setCalleeMethod("getAccountProto");
+		to.registerReturnType(TransferObject.DATATYPE_BYTEARRAY);
+
+		AccountProto.Account.Builder accountProtoBuilder = AccountProto.Account.newBuilder();
+		accountProtoBuilder.setId(account.getId());
+		accountProtoBuilder.setName(account.getName());
+		to.putByteArray(accountProtoBuilder.build().toByteArray());
+
+		byte[] returnByteArray = (byte[]) ServerExecutor.execute(to);
+
+		AccountProto.Account accountProto = AccountProto.Account.parseFrom(returnByteArray);
+		if(accountProto != null){
+			Account returnAccount = new Account();
+			returnAccount.setId(accountProto.getId());
+			returnAccount.setName(accountProto.getName());
+			returnAccount.setAddress(accountProto.getAddress());
+			return returnAccount;
+		}else{
+			return null;
+		}
+	}
+```
+Server Proxy.
+```java
+	public byte[] getAccountProto(TransferObject to) throws InvalidProtocolBufferException {
+		byte[] byteArray = to.getByteArray();
+		AccountProto.Account accountProto = AccountProto.Account.parseFrom(byteArray);
+		Account account = new Account();
+		account.setId(accountProto.getId());
+		account.setName(accountProto.getName());
+		account.setAddress(accountProto.getAddress());
+		
+		Account returnAccount = manager.getAccount(account);
+
+		AccountProto.Account.Builder accountProtoBuilder = AccountProto.Account.newBuilder();
+		accountProtoBuilder.setId(returnAccount.getId());
+		accountProtoBuilder.setName(returnAccount.getName());
+		accountProtoBuilder.setAddress(returnAccount.getAddress());
+
+		return accountProtoBuilder.build().toByteArray();
+	}
+```
 ## Protocol
 In client side, put method signature into transfer object, tatala convert transfer object into byte array and send to server. In server side, convert byte array into transfer object that content method signature, like callee class, method name, arguments and return type. Tatala executor loads that information and invokes that target method.
 
