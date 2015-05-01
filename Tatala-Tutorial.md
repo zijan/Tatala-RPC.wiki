@@ -4,15 +4,17 @@ Tatala is an easy-to-use RPC middleware, cross language and cross platform, that
 Right now, there are Tatala-Java (client & server) and Tatala-client-csharp available.
 
 ## Features
-* Easy-to-use quickly develop and setup a network component
+* Easy-to-use quickly develop and setup a network communication component
 * Cross language and platform
 * High performance and distributed
 * Binary communication protocol
-* Support long and short socket connection
+* Support long socket connection
 * Support multi thread on both client and server side
 * Support synchronous or asynchronous method call
 * Support compression for big content
-* Support server push message to client
+* Support Server push message to client
+* Support Server return runtime exception to clien side, so client be able to rollback transaction
+* Support Google Protocol Buffers as object serializing solution
 * Can use for cross-language RPC, high performance cache server, distributed message service, MMO game server……
 
 ## Get Started
@@ -20,27 +22,27 @@ Download tatala.jar from repository. If you're using ant, change your build.xml 
 
 As you known, easy-to-use is the first consideration among Tatala features. It can make developer create RPC just like local method call. They don’t have to care about socket or thread all kind stuff.
 
-For example, we have server logic TestManager.class and TestManagerImpl.class.
+For example, we have server logic ExampleManager.class and ExampleManagerImpl.class.
 
-TestManager.java
+ExampleManager.java
 ```java
-public interface TestManager {
+public interface ExampleManager {
     public String sayHello(int Id, String name);
 }
 ```
 
-TestManagerImpl.java
+ExampleManagerImpl.java
 ```java
-public class TestManagerImpl implements TestManager{
+public class ExampleManagerImpl implements ExampleManager{
 	public String sayHello(int Id, String name) {
 		return "["+Id+"]"+"Hello "+name+" !";
 	}
 }
 ```
 We need to create a socket server class, in order to deploy our server logic on server side. In this sample, socket server listener port is 10001.
-TestServer.java
+ExampleServer.java
 ```java
-public class TestServer {
+public class ExampleServer {
 	public static void main(String args[]) {
 		int listenPort = 10001;
 		int poolSize = 10;
@@ -54,34 +56,21 @@ EasyClient.java
 ```java
 public class EasyClient {
 	private static TransferObjectFactory transferObjectFactory;
-	private static TestManager manager;
+	private static ExampleManager manager;
 	
 	public static void main(String[] args) {
-		transferObjectFactory = new TransferObjectFactory("test1", true);
-		transferObjectFactory.setImplClass("TestManagerImpl");
-		manager = (TestManager)ClientProxyFactory.create(TestManager.class, transferObjectFactory);
+		transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
+		transferObjectFactory.setImplClass("ExampleManagerImpl");
+		manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
 		
-		int Id = 18;
-		String name = "JimT";
-		String result = manager.sayHello(Id, name);
+		String result = manager.sayHello(18, "JimT");
 		System.out.println("result: "+result);
 	}
 }
 ```
-Of cause, we need have that interface class (TestManager.class) and put into classpath. And need have a controller.xml as well, that indicates what IP, port and name client want to communicate. (Notice the connection name “test1”)
-controller.xml
-```xml
-<connections>
-  <connection>
-    <hostIp>127.0.0.1</hostIp>
-    <hostPort>10001</hostPort>
-    <timeout>5000</timeout>
-    <retryTime>3</retryTime>
-    <name>test1</name>
-  </connection>
-</connections>
-```
-That is everything from server to client codes and configuration for a full RPC. It is very simple, right?
+Create TransferObjectFactory object with server ip, port ant timeout, and set implement class name. Create a proxy, make method call. Of cause, client side need have that interface class (ExampleManager.class) in classpath. 
+
+That is everything from server to client. Don't have any configuration files. It is so simple, right?
 
 There are more examples on tutorial section.
 ## Tutorial
@@ -103,12 +92,12 @@ Let’s go through all steps.
 
 Just build simple server logic, interface and implement class.
 ```java
-public interface TestManager {
+public interface ExampleManager {
 	public String sayHello(int Id, String name);
 }
 ```
 ```java
-public class TestManagerImpl implements TestManager{
+public class ExampleManagerImpl implements ExampleManager{
 	public String sayHello(int Id, String name) {
 		return "["+Id+"]"+"Hello "+name+" !";
 	}
@@ -116,7 +105,7 @@ public class TestManagerImpl implements TestManager{
 ```
 Create a socket server class, in order to deploy our server logic on server side.
 ```java
-public class TestServer {
+public class ExampleServer {
 	public static void main(String args[]) {
 		int listenPort = 10001;
 		int poolSize = 10;
@@ -125,62 +114,45 @@ public class TestServer {
 	}
 }
 ```
-Create controller.xml file on client side, which indicates what IP, port and name client want to communicate.
-controller.xml
-```xml
-<connections>
-  <connection>
-    <hostIp>127.0.0.1</hostIp>
-    <hostPort>10001</hostPort>
-    <timeout>5000</timeout>
-    <retryTime>3</retryTime>
-    <name>test1</name>
-  </connection>
-</connections>
-```
 Build Tatala client proxy.
 ```java
-public class TestClientProxy {
+public class ExampleClientProxy {
 	public String sayHello(int Id, String name) {
-		TransferObjectFactory transferObjectFactory = new TransferObjectFactory("test1", true);
-		StandardTransferObject to = transferObjectFactory.createTransferObject();
-		to.setCalleeClass("com.qileyuan.tatala.example.proxy.TestServerProxy");
+                TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
+		TransferObject to = transferObjectFactory.createTransferObject();
+		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
 		to.setCalleeMethod("sayHello");
 		to.registerReturnType(TransferObject.DATATYPE_STRING);
-		to.putInt("Id", Id);
-		to.putString("name", name);
+		to.putInt(Id);
+		to.putString(name);
 		Object resultObj = ServerExecutor.execute(to);
 		String result = (String) resultObj;
 		return result;
 	}
 }
 ```
-Create different TransferObjectFactory by passing different parameter. First parameter is socket connection name present different socket server. That connection name must same as the one in controller.xml file. Second parameter is long connection or not, if long connection flag is true, server will keep that connection until client request disconnect or connection broken.
-Create caller method running in client side. Create transfer object by TransferObjectFactory. Set callee class (it’s server proxy), callee method and return type. Put parameter into transfer object, include name and value. Call ServerExecutor.
+Create TransferObjectFactory by passing three parameters, serverip, port and timeout. Create transfer object by TransferObjectFactory. Set callee class (it’s server proxy), callee method and return type. Put parameter value into transfer object orderly. Call ServerExecutor.
 
 Build Tatala server proxy.
 ```java
-public class TestServerProxy {
-	private TestManager manager = new TestManagerImpl();
-	public String sayHello(TransferObject baseto) {
-		StandardTransferObject to = (StandardTransferObject)baseto;
-		int Id = to.getInt("Id");
-		String name = to.getString("name");
+public class ExampleServerProxy {
+	private ExampleManager manager = new ExampleManagerImpl();
+	public String sayHello(TransferObject to) {
+		int Id = to.getInt();
+		String name = to.getString();
 		String result = manager.sayHello(Id, name);
 		return result;
 	}
 }
 ```
-Create callee class and callee method running in server side. Get parameters from transfer object. Call real business logic object.
+Create callee class and callee method running in server side. Get parameters from transfer object with order must same as client. Call real business logic object.
 
 Create client, which send request to client proxy and receive response from proxy.
 ```java
-public class TestClient {
+public class ExampleClient {
 	public static void main(String[] args) throws Exception {
-		TestClientProxy manager = new TestClientProxy();
-		int Id = 18;
-		String name = "JimT";
-		String result = manager.sayHello(Id, name);
+		ExampleClientProxy proxy= new ExampleClientProxy();
+		String result = proxy.sayHello(18, "JimT");
 	}
 }
 ```
