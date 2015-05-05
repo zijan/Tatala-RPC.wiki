@@ -70,7 +70,7 @@ public class EasyClient {
     }
 }
 ```
-创建一个TransferObjectFactory对象，设置server端的IP地址，端口号和超时时间。当然我们需要把接口类(ExampleManager.class) 加入到客户端的classpath里。这就是建立一个Tatala RPC的所有代码，不需要任何配置文件，是不是很简单？
+创建一个TransferObjectFactory对象，设置server端的IP地址，端口号和超时时间。设置被调用的实现类的类名，建立proxy，调用方法。当然我们需要把接口类(ExampleManager.class) 加入到客户端的classpath里。这就是建立一个Tatala RPC的所有代码，不需要任何配置文件，是不是很简单？
 
 更多例子请看教程。
 
