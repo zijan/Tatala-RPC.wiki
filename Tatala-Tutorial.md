@@ -220,7 +220,7 @@ DefaultProxy defaultProxy = new ExampleDefaultProxy();
 server.registerProxy(defaultProxy);
 server.start();
 ```
-TestDefaultProxy.java
+ExampleDefaultProxy.java
 ```java
 public class ExampleDefaultProxy extends DefaultProxy{
 	private ExampleManager manager = new ExampleManagerImpl();
