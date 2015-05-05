@@ -248,7 +248,7 @@ After client setup long connection with server, sometime server needs to push me
 Check Chat Room example for more detail.
 
 ### Session Filter
-Tatala support server intercepts each client request, and injects business logic on it.
+Tatala support server intercepts each client request, and injects business logic on it, such as security check.
 
 Create session filter.
 ```java
