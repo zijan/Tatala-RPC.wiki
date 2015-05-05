@@ -194,9 +194,9 @@ public class AccountWrapper implements TransferObjectWrapper {
 	}
 }
 ```
-There are three implemented methods: 
-getLength - get customization object byte array length
-getByteArray - convert customization object into byte array
+There are three implemented methods: <br>
+getLength - get customization object byte array length<br>
+getByteArray - convert customization object into byte array<br>
 getObjectWrapper - convert byte array back to customization object
 
 ### Asynchronous
