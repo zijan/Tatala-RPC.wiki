@@ -4,3 +4,5 @@
 4. _easy code (done)_
 5. _protobuf sample (done)_
 6. Zookeeper
+7. noreturn type
+8. c#
