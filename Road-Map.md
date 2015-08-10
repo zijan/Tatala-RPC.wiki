@@ -4,6 +4,6 @@
 4. _easy code (done)_
 5. _protobuf sample (done)_
 6. Zookeeper
-7. noreturn type
+7. noreturn type (done)_
 8. c#
-9. Maven
+9. Maven (done)_
