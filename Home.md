@@ -1,5 +1,10 @@
 #Release Note
 
+## Version 0.2.1 Release Note
+* Use zookeeper as a service registry, load balance and failover
+* Convert to Maven project
+* Add _noreturn_ type, that is client one-way call
+
 ## Version 0.2.0 Release Note
 * Code refactor
 * Change ServerExecutor with socket only
