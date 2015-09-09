@@ -12,11 +12,25 @@ Tatala是一个简单易用的RPC中间件，并且跨语言跨平台。它将�
 * 客户端与服务器端多线程处理
 * 支持异步请求
 * 对于大数据支持压缩传输
-* 支持服务器端主动推送消息
+* 支持客户端单向调用和服务器端主动推送消息
 * 客户端程序可以捕获服务端抛出的异常，使客户端支持事务回滚
 * 支持Google Protocol Buffers作为对象序列化进行网络传输
 * 支持在服务端注册多个filter，在调用业务代码之前预处理传入的数据，注入业务逻辑，如权限检查等
+* 用zookeeper注册服务，实现负载均衡和故障转移
 * 能够用于跨语言的远程方法调用RPC，高性能的缓存服务器，分布式的消息服务，多人在线游戏服务器，等等
+
+## 目录
+[一般开发步骤](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E4%B8%80%E8%88%AC%E5%BC%80%E5%8F%91%E6%AD%A5%E9%AA%A4)<br>
+[序列化类型](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E5%BA%8F%E5%88%97%E5%8C%96%E7%B1%BB%E5%9E%8B)<br>
+[自定义类型参数Wrapper Class](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%9E%8B%E5%8F%82%E6%95%B0wrapper-class)<br>
+[异步](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E5%BC%82%E6%AD%A5)<br>
+[压缩传输](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E5%8E%8B%E7%BC%A9%E4%BC%A0%E8%BE%93)<br>
+[非反射调用Default Server Proxy](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E9%9D%9E%E5%8F%8D%E5%B0%84%E8%B0%83%E7%94%A8default-server-proxy)<br>
+[无Proxy调用](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%97%A0proxy%E8%B0%83%E7%94%A8)<br>
+[服务端推送](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A8%E9%80%81)<br>
+[传输截获与注入Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E4%BC%A0%E8%BE%93%E6%88%AA%E8%8E%B7%E4%B8%8E%E6%B3%A8%E5%85%A5session-filter)<br>
+[捕获服务端抛出的异常](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%8D%95%E8%8E%B7%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8A%9B%E5%87%BA%E7%9A%84%E5%BC%82%E5%B8%B8)<br>
+[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#google-protocol-buffer)
 
 ## 快速开始
 下载tatala.jar 包含在你项目的classpath中。
