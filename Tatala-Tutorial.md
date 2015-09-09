@@ -90,6 +90,7 @@ That is everything from server to client. Don't have any configuration files. It
 There are more examples on tutorial section.
 ## Tutorial
 ### Common Steps
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)<br>
 For build a Tatala RPC, need to three steps:
 * Real Server Logic and socket server class
 
