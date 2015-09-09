@@ -166,11 +166,15 @@ public class ExampleClient {
 }
 ```
 ### 序列化类型
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 可以使用序列化的对象作为参数。
 ```java
 to.putSerializable("account", account);
 ```
 ### 自定义类型参数Wrapper Class
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 出于性能考虑，可以用wrapper类代替序列化对象。Wrapper类是用户自定义类，手动转化各种属性类型。
 ```java
 AccountWrapper accountWrapper = new AccountWrapper(account);
@@ -208,6 +212,8 @@ getByteArray - convert customization object into byte array<br>
 getObjectWrapper - convert byte array back to customization object<br>
 
 ### 异步
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 在客户端Proxy，Tatala支持异步调用。
 ```java
 to.setAsynchronous(true);
@@ -215,11 +221,15 @@ Future<AccountWrapper> future = (Future<AccountWrapper>) ServerExecutor.execute(
 accountWrapper = future.get();
 ```
 ### 压缩传输
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 Tatala支持压缩传输数据。不管向服务器传输大数据还是要从服务器得到大数据，都可以在client proxy设置压缩标志。
 ```java
 to.setCompress(true);
 ```
 ### 非反射调用Default Server Proxy
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 在服务器端执行被调用类是通过反射来完成的，如果不希望用反射，可以让server Proxy继承DefaultProxy 并且注册到socket server中。而在client Proxy 不需要设置任何被调用类名。
 
 把default proxy注册到socket server中。
@@ -246,16 +256,22 @@ public class ExampleDefaultProxy extends DefaultProxy{
 }
 ```
 ### 无Proxy调用
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 如果你觉得写Proxy很烦，那你可以试试创建无Proxy的调用方式。这种方式让你不需要编写任何client 和 server proxy代码。因为它是基于Java动态代理技术的，所以性能会有一点点影响，并且不支持wrapper类和C#的版本。
 
 在前面，“快速开始”里第一个例子EasyClient就是无Proxy调用。
 
 ### 服务端推送
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 对于长连接，有时需要服务端主动推送消息给客户端，例如在聊天室中广播聊天内容给所有用户。只要我们在建立长连接后，保持client session，就可以在业务逻辑中，通过session直接发送消息或方法调用到客户端。有了这个功能可以用Tatala建立简单易用的网络游戏服务器。
 
 详细的例子看聊天室的演示代码。（tatala-java-example里的chatroom）
 
 ### 传输截获与注入Session Filter
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 Tatala支持在服务器端在调用业务代码之前，截获每次数据传输，预处理传入的二进制字节流或者注入业务逻辑，比如访问权限检查等。
 
 建立session filter
@@ -277,6 +293,8 @@ MyFilter filter = new MyFilter();
 server.registerSessionFilter(filter);
 ```
 ### 捕获服务端抛出的异常
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 在某些情况，客户端需要捕获服务端抛出的异常，使得客户端可以事务回滚。
 创建ExampleReturnException继承TatalaRollbackException
 ```java
@@ -320,6 +338,8 @@ Client
 ```
 因为TatalaRollbackException继承自RuntimeException，所以在代码中是否需要try-catch是可选项，让代码更简单。
 ### Google Protocol Buffer
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 既然Tatala支持二进制数组作为参数传输，我们就可用Protobuf作为对象序列化解决方案，代替Serializable和WrapperClass。
 
 Client Proxy
