@@ -90,7 +90,8 @@ That is everything from server to client. Don't have any configuration files. It
 There are more examples on tutorial section.
 ## Tutorial
 ### Common Steps
-[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)<br>
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 For build a Tatala RPC, need to three steps:
 * Real Server Logic and socket server class
 
@@ -173,12 +174,16 @@ public class ExampleClient {
 }
 ```
 ### Serializable
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 We can simply use serialization object to transfer java object cross different JVM.
 In client proxy, if we want to pass a value object as a parameter. Make object implements serializable, and put into transfer object.
 ```java
 to.putSerializable("account", account);
 ```
 ### Wrapper Class
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 For performance concern, we can use wrapper class instead of serializable object. That is user-defined object, convert data into byte array manually.
 ```java
 AccountWrapper accountWrapper = new AccountWrapper(account);
@@ -216,6 +221,8 @@ getByteArray - convert customization object into byte array<br>
 getObjectWrapper - convert byte array back to customization object
 
 ### Asynchronous
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 Tatala supports asynchronous call in client side proxy. If we need return object, we can get it from future object.
 ```java
 to.setAsynchronous(true);
@@ -223,11 +230,15 @@ Future<AccountWrapper> future = (Future<AccountWrapper>) ServerExecutor.execute(
 accountWrapper = future.get();
 ```
 ### Compress
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 Tatala supports transfer data compression. If we want to send a big content object to server or want to retrieve some big content from server, we can set true on compress flag.
 ```java
 to.setCompress(true);
 ```
 ### Default Server Proxy
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 In client side, we put callee class name and callee method name into transfer object. The callee is server side prox, it is executed by reflection. Server side proxy calls real service code. If we don’t want to execute server proxy in reflection way, we can create a server proxy extends DefaultProxy and register our proxy into server before start in server main class.
 
 Add some code on ExampleServer.
@@ -253,16 +264,22 @@ public class ExampleDefaultProxy extends DefaultProxy{
 }
 ```
 ### Without Proxy
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 If you feel it’s boring about writing proxy class. Tatala support create RPC without any client and server proxy. It base on Java dynamic proxy. So performance is slight bad, and don’t support wrapper class, protobuf and Tatala-client-csharp.
 
 Just look up the first example EasyClient on Get Started section.
 
 ### Server Push
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 After client setup long connection with server, sometime server needs to push message to client, such as server broadcast a message to all players in chat room. You can execute a server call by Tatala session, as long as you keep the client session and handle it on server logic.
 
 Check Chat Room example for more detail.
 
 ### Session Filter
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 Tatala support server intercepts each client request, and injects business logic on it, such as security check.
 
 Create session filter.
@@ -283,7 +300,9 @@ AioSocketServer server = new AioSocketServer(listenPort, poolSize);
 MyFilter filter = new MyFilter();
 server.registerSessionFilter(filter);
 ```
-## Return Runtime Exception
+### Return Runtime Exception
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 In some case, server need to throw exception and return exception to client. Client can catch that exception and rollback transaction.
 
 Create ExampleReturnException extends TatalaRollbackException
@@ -328,7 +347,9 @@ Client
 	}
 ```
 TatalaRollbackException is RuntimeException, so it's optional to try-catch return exception on client side. Make life more easy.
-## Google Protocol Buffer
+### Google Protocol Buffer
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
 Since tatala support byte array, so we can use Protobuf as object serializing solution, instead of Serializable and WrapperClass.
 
 Client Proxy.
