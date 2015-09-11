@@ -30,7 +30,7 @@ Right now, there are Tatala-Java (client & server) and Tatala-client-csharp avai
 [Server Push](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#server-push)<br>
 [Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#session-filter)<br>
 [Return Runtime Exception](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#return-runtime-exception)<br>
-[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#google-protocol-buffer)<br
+[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#google-protocol-buffer)<br>
 [Zookeeper as load balancer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#zookeeper-as-load-balancer)
 
 ## Get Started
