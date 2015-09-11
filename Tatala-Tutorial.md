@@ -399,6 +399,29 @@ Server Proxy.
 		return accountProtoBuilder.build().toByteArray();
 	}
 ```
+
+### Zookeeper as load balancer
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
+We can setup more then one server side. All servers register their-self in zookeeper, when server start. Before tatala send client request, will randomly select one available server from zookeeper. In case one server is dead, client request will send to rest servers. That can make our server high scalability and availability.
+
+Setup a zookeeper as registry server. On server code, create AioSocketServer object, set zookeeper address (ip:port). When server start, tatala will register that server into zookeeper server.
+```java
+  AioSocketServer server = new AioSocketServer("127.0.0.1", "10001", 16);
+  //set zookeeper address, as load balancer
+  server.setZKRegistryAddress("127.0.0.1:2181");
+  server.start();
+```
+
+Client has same as regular code, only different is when create TransferObjectFactory object put zookeeper server ip:port and timeout value.
+```java
+  String zookeeperRegistryAddress = "127.0.0.1:2181";
+  TransferObjectFactory transferObjectFactory = new TransferObjectFactory(zookeeperRegistryAddress, 5000);
+  transferObjectFactory.setImplClass("com.qileyuan.tatala.example.service.ExampleManagerImpl");
+  ExampleManager manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
+  manager.sayHello(1, "Jim");
+```
+
 ## Protocol
 In client side, put method signature into transfer object, tatala convert transfer object into byte array and send to server. In server side, convert byte array into transfer object that content method signature, like callee class, method name, arguments and return type. Tatala executor loads that information and invokes that target method.
 
