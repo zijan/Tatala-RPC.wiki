@@ -31,6 +31,7 @@ Right now, there are Tatala-Java (client & server) and Tatala-client-csharp avai
 [Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#session-filter)<br>
 [Return Runtime Exception](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#return-runtime-exception)<br>
 [Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#google-protocol-buffer)
+[Zookeeper as load balancer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#zookeeper-as-load-balancer)
 
 ## Get Started
 Download tatala.jar from repository. If you're using ant, change your build.xml to include tatala.jar. If you're using eclipse, add the jar to your project build path.
@@ -405,7 +406,7 @@ Server Proxy.
 
 We can setup more then one server side. All servers register their-self in zookeeper, when server start. Before tatala send client request, will randomly select one available server from zookeeper. In case one server is dead, client request will send to rest servers. That can make our server high scalability and availability.
 
-Setup a zookeeper as registry server. On server code, create AioSocketServer object, set zookeeper address (ip:port). When server start, tatala will register that server into zookeeper server.
+Start a zookeeper as registry server. In server code, create AioSocketServer object and set zookeeper address (ip:port). When server start, tatala will register server address into zookeeper.
 ```java
   AioSocketServer server = new AioSocketServer("127.0.0.1", "10001", 16);
   //set zookeeper address, as load balancer
@@ -413,7 +414,7 @@ Setup a zookeeper as registry server. On server code, create AioSocketServer obj
   server.start();
 ```
 
-Client has same as regular code, only different is when create TransferObjectFactory object put zookeeper server ip:port and timeout value.
+In client code, when create TransferObjectFactory object put zookeeper server ip:port and timeout value.
 ```java
   String zookeeperRegistryAddress = "127.0.0.1:2181";
   TransferObjectFactory transferObjectFactory = new TransferObjectFactory(zookeeperRegistryAddress, 5000);
