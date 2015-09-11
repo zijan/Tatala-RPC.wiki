@@ -30,7 +30,7 @@ Right now, there are Tatala-Java (client & server) and Tatala-client-csharp avai
 [Server Push](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#server-push)<br>
 [Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#session-filter)<br>
 [Return Runtime Exception](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#return-runtime-exception)<br>
-[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#google-protocol-buffer)
+[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#google-protocol-buffer)<br
 [Zookeeper as load balancer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#zookeeper-as-load-balancer)
 
 ## Get Started
@@ -404,7 +404,7 @@ Server Proxy.
 ### Zookeeper as load balancer
 [Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
 
-We can setup more then one server side. All servers register their-self in zookeeper, when server start. Before tatala send client request, will randomly select one available server from zookeeper. In case one server is dead, client request will send to rest servers. That can make our server high scalability and availability.
+We can setup more then one server side. All servers register their-self in zookeeper, when server start. Before tatala send each client request, will randomly select one available server from zookeeper as target. In case one server is dead, client request will send to rest servers. That can make our service high scalability and availability.
 
 Start a zookeeper as registry server. In server code, create AioSocketServer object and set zookeeper address (ip:port). When server start, tatala will register server address into zookeeper.
 ```java
