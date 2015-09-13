@@ -271,6 +271,22 @@ If you feel it’s boring about writing proxy class. Tatala support create RPC w
 
 Just look up the first example EasyClient on Get Started section.
 
+### Client One-way Call 
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
+
+Sometime client call don't need server return, so client don't have to wait server response. Register ReturnType with TransferObject.DATATYPE_NORETURN, server will not send any data back to client. Increase performance. 
+Client code
+```java
+  TransferObject to = transferObjectFactory.createTransferObject();
+  to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+  to.setCalleeMethod("sayHello");
+  to.putInt(0);
+  to.putString("Jim");
+  to.registerReturnType(TransferObject.DATATYPE_NORETURN);
+  ServerExecutor.execute(to);
+```
+For client multiple thread, use TransferObject.DATATYPE_NORETURN, server execution may not follow sequence as client call. To avoid this, use TransferObject.DATATYPE_VOID instead. So client always wait server response, even though void value.
+
 ### Server Push
 [Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
 
