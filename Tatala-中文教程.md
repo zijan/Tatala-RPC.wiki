@@ -30,8 +30,8 @@ Tatala是一个简单易用的RPC中间件，并且跨语言跨平台。它将�
 [服务端推送](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A8%E9%80%81)<br>
 [传输截获与注入Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E4%BC%A0%E8%BE%93%E6%88%AA%E8%8E%B7%E4%B8%8E%E6%B3%A8%E5%85%A5session-filter)<br>
 [捕获服务端抛出的异常](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%8D%95%E8%8E%B7%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8A%9B%E5%87%BA%E7%9A%84%E5%BC%82%E5%B8%B8)<br>
-[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#google-protocol-buffer)
-
+[Google Protocol Buffer](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#google-protocol-buffer)<br>
+[Zookeeper实现负载均衡](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#zookeeper%E5%AE%9E%E7%8E%B0%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1)
 ## 快速开始
 下载tatala.jar 包含在你项目的classpath中。
 
