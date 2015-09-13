@@ -27,6 +27,7 @@ Right now, there are Tatala-Java (client & server) and Tatala-client-csharp avai
 [Compress](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#compress)<br>
 [Default Server Proxy](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#default-server-proxy)<br>
 [Without Proxy](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#without-proxy)<br>
+[Client One-way Call](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#client-one-way-call)<br>
 [Server Push](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#server-push)<br>
 [Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#session-filter)<br>
 [Return Runtime Exception](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#return-runtime-exception)<br>
@@ -274,8 +275,8 @@ Just look up the first example EasyClient on Get Started section.
 ### Client One-way Call 
 [Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
 
-Sometime client call don't need server return, so client don't have to wait server response. Register ReturnType with TransferObject.DATATYPE_NORETURN, server will not send any data back to client. Increase performance. 
-Client code
+Sometime client call don't need server return, so client don't have to wait server response. Register ReturnType with TransferObject.DATATYPE_NORETURN, server will not send any data back to client. Increase performance.<br>
+Client code:
 ```java
   TransferObject to = transferObjectFactory.createTransferObject();
   to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
