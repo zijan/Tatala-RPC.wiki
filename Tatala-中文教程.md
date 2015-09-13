@@ -390,6 +390,28 @@ Server Proxy
         return accountProtoBuilder.build().toByteArray();
     }
 ```
+
+### Zookeeper实现负载均衡
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
+我们可以设置多个服务端，当每个服务器启动时把自己注册到zookeeper。客户端向服务端发送请求时，会从zookeeper中随机找到一个可用的服务地址作为目标地址。如果某个服务端宕机，zookeeper会马上把它从自己的列表中剔除。这让我们的系统有了负载均衡，高可扩展性和高可用性，性能进一步提高。
+
+首先启动zookeeper作为注册服务器。在服务端代码，创建AioSocketServer对象，并设置zookeeker的地址(ip:port)。当服务端启动时，Tatala会把地址注册到zookeeper中。
+```java
+  AioSocketServer server = new AioSocketServer("127.0.0.1", "10001", 16);
+  //set zookeeper address, as load balancer
+  server.setZKRegistryAddress("127.0.0.1:2181");
+  server.start();
+```
+在客户端代码，创建TransferObjectFactory对象并设置zookeeper的地址(ip:port)和超时数值。
+```java
+  String zookeeperRegistryAddress = "127.0.0.1:2181";
+  TransferObjectFactory transferObjectFactory = new TransferObjectFactory(zookeeperRegistryAddress, 5000);
+  transferObjectFactory.setImplClass("com.qileyuan.tatala.example.service.ExampleManagerImpl");
+  ExampleManager manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
+  manager.sayHello(1, "Jim");
+```
+
 ## 传输协议
 在客户端把调用的方法信息设置到transfer object里, Tatala把transfer object转换成字节数组并且发送给服务器。在服务器端把接收到的字节数组再还原成包含调用信息的transfer object。包括被调用类名，目标方法名，参数值和返回类型等。Tatala 执行器获得调用信息执行目标方法。
 ## 支持类型
