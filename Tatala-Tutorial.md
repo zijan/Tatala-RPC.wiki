@@ -286,7 +286,7 @@ Client code:
   to.registerReturnType(TransferObject.DATATYPE_NORETURN);
   ServerExecutor.execute(to);
 ```
-For client multiple thread, use TransferObject.DATATYPE_NORETURN, server execution may not follow sequence as client call. To avoid this, use TransferObject.DATATYPE_VOID instead. So client always wait server response, even though void value.
+For client multiple thread, use TransferObject.DATATYPE_NORETURN, server execution may not follow sequence as client call. To avoid this, use TransferObject.DATATYPE_VOID instead. So client always wait server response, even though void value. Server execution sequence is same as client call.
 
 ### Server Push
 [Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-Tutorial#quick-link)
