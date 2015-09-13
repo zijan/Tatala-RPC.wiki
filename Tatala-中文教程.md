@@ -262,6 +262,20 @@ public class ExampleDefaultProxy extends DefaultProxy{
 
 在前面，“快速开始”里第一个例子EasyClient就是无Proxy调用。
 
+### 客户端单向调用
+有时客户端调用没有返回值，那么就不需要等待服务器返回数据。客户端代码在注册调用返回值时，用DATATYPE_NORETURN，服务端不会返回任何数据，有助于提高性能。
+Client code:
+```java
+  TransferObject to = transferObjectFactory.createTransferObject();
+  to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+  to.setCalleeMethod("sayHello");
+  to.putInt(0);
+  to.putString("Jim");
+  to.registerReturnType(TransferObject.DATATYPE_NORETURN);
+  ServerExecutor.execute(to);
+```
+对于客户端多线程，使用DATATYPE_NORETURN，服务端的执行顺序可能和客户端的调用顺序不一致。如果要避免这种情况发生，可以用DATATYPE_VOID代替。这样客户端总是会等待服务端结果，即使是void值。性能有所损失，但保证执行顺序一致。
+
 ### 服务端推送
 [Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
 
