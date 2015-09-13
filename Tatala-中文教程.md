@@ -27,6 +27,7 @@ Tatala是一个简单易用的RPC中间件，并且跨语言跨平台。它将�
 [压缩传输](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E5%8E%8B%E7%BC%A9%E4%BC%A0%E8%BE%93)<br>
 [非反射调用Default Server Proxy](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E9%9D%9E%E5%8F%8D%E5%B0%84%E8%B0%83%E7%94%A8default-server-proxy)<br>
 [无Proxy调用](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%97%A0proxy%E8%B0%83%E7%94%A8)<br>
+[客户端单向调用](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8D%95%E5%90%91%E8%B0%83%E7%94%A8)<br>
 [服务端推送](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A8%E9%80%81)<br>
 [传输截获与注入Session Filter](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E4%BC%A0%E8%BE%93%E6%88%AA%E8%8E%B7%E4%B8%8E%E6%B3%A8%E5%85%A5session-filter)<br>
 [捕获服务端抛出的异常](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E6%8D%95%E8%8E%B7%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8A%9B%E5%87%BA%E7%9A%84%E5%BC%82%E5%B8%B8)<br>
@@ -263,6 +264,8 @@ public class ExampleDefaultProxy extends DefaultProxy{
 在前面，“快速开始”里第一个例子EasyClient就是无Proxy调用。
 
 ### 客户端单向调用
+[Top](https://github.com/zijan/Tatala-RPC/wiki/Tatala-%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B#%E7%9B%AE%E5%BD%95)
+
 有时客户端调用没有返回值，那么就不需要等待服务器返回数据。客户端代码在注册调用返回值时，用DATATYPE_NORETURN，服务端不会返回任何数据，有助于提高性能。
 Client code:
 ```java
