@@ -77,7 +77,7 @@ public class EasyClient {
 	
 	public static void main(String[] args) {
 		transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
-		transferObjectFactory.setImplClass("ExampleManagerImpl");
+		transferObjectFactory.setImplClass(ExampleManagerImpl.class);
 		manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
 		
 		String result = manager.sayHello(18, "JimT");
@@ -85,7 +85,7 @@ public class EasyClient {
 	}
 }
 ```
-Create TransferObjectFactory object with server ip, port ant timeout, and set implement class name. Create a proxy, make method call. Of cause, client side need have that interface class (ExampleManager.class) in classpath. 
+Create TransferObjectFactory object with server ip, port ant timeout, and set implement class. Create a proxy, make method call. Of cause, client side need have that interface class (ExampleManager.class) in classpath. 
 
 That is everything from server to client. Don't have any configuration files. It is so simple, right?
 
@@ -139,6 +139,8 @@ public class ExampleClientProxy {
 	public String sayHello(int Id, String name) {
 		TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
 		TransferObject to = transferObjectFactory.createTransferObject();
+                //to.setCalleeClass(ExampleServerProxy.class);
+                //set class full name, for some case client can't load server class
 		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
 		to.setCalleeMethod("sayHello");
 		to.registerReturnType(TransferObject.DATATYPE_STRING);
@@ -150,7 +152,7 @@ public class ExampleClientProxy {
 	}
 }
 ```
-Create TransferObjectFactory by passing three parameters, serverip, port and timeout. Create transfer object by TransferObjectFactory. Set callee class (it’s server proxy), callee method and return type. Put parameter value into transfer object orderly. Call ServerExecutor.
+Create TransferObjectFactory by passing three parameters, serverip, port and timeout. Create transfer object by TransferObjectFactory. Set callee class (it’s server proxy. Set class full name, for some case client can't load server class), callee method and return type. Put parameter value into transfer object orderly. Call ServerExecutor.
 
 Build Tatala server proxy.
 ```java
