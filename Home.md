@@ -1,9 +1,10 @@
 #Release Note
 
-## Version 0.2.1 Release Note
+## Version 0.3.0 Release Note
 * Use zookeeper as a service registry, load balance and failover
 * Convert to Maven project
 * Add _noreturn_ type, Support client one-way call
+* Set class object as callee class, class full name is still available for some case client can't load server class
 
 ## Version 0.2.0 Release Note
 * Code refactor
