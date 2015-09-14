@@ -281,7 +281,7 @@ Sometime client call don't need server return, so client don't have to wait serv
 Client code:
 ```java
   TransferObject to = transferObjectFactory.createTransferObject();
-  to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+  to.setCalleeClass(ExampleServerProxy.class);
   to.setCalleeMethod("sayHello");
   to.putInt(0);
   to.putString("Jim");
@@ -359,7 +359,7 @@ Client
 ```java
 	public void returnExceptionTest() {
 		TransferObject to = transferObjectFactory.createTransferObject();
-		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+		to.setCalleeClass(ExampleServerProxy.class);
 		to.setCalleeMethod("exceptionCall");
 		to.putInt(-1);
 		to.registerReturnType(TransferObject.DATATYPE_VOID);
@@ -376,7 +376,7 @@ Client Proxy.
 ```java
 	public Account getAccountProto (Account account) throws InvalidProtocolBufferException{
 		TransferObject to = transferObjectFactory.createTransferObject();
-		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+		to.setCalleeClass(ExampleServerProxy.class);
 		to.setCalleeMethod("getAccountProto");
 		to.registerReturnType(TransferObject.DATATYPE_BYTEARRAY);
 
@@ -437,7 +437,7 @@ In client code, when create TransferObjectFactory object put zookeeper server ip
 ```java
   String zookeeperRegistryAddress = "127.0.0.1:2181";
   TransferObjectFactory transferObjectFactory = new TransferObjectFactory(zookeeperRegistryAddress, 5000);
-  transferObjectFactory.setImplClass("com.qileyuan.tatala.example.service.ExampleManagerImpl");
+  transferObjectFactory.setImplClass(ExampleManagerImpl.class);
   ExampleManager manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
   manager.sayHello(1, "Jim");
 ```
