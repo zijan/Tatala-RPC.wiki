@@ -139,8 +139,8 @@ public class ExampleClientProxy {
 	public String sayHello(int Id, String name) {
 		TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
 		TransferObject to = transferObjectFactory.createTransferObject();
-                //to.setCalleeClass(ExampleServerProxy.class);
-                //set class full name, for some case client can't load server class
+		//to.setCalleeClass(ExampleServerProxy.class);
+		//set class full name, for some case client can't load server class
 		to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
 		to.setCalleeMethod("sayHello");
 		to.registerReturnType(TransferObject.DATATYPE_STRING);
