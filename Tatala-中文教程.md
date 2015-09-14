@@ -77,7 +77,7 @@ public class EasyClient {
 
     public static void main(String[] args) {
         transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
-        transferObjectFactory.setImplClass("ExampleManagerImpl");
+        transferObjectFactory.setImplClass(ExampleManagerImpl.class);
         manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
 
         String result = manager.sayHello(18, "JimT");
@@ -130,6 +130,8 @@ public class ExampleClientProxy {
     public String sayHello(int Id, String name) {
         TransferObjectFactory transferObjectFactory = new TransferObjectFactory("127.0.0.1", 10001, 5000);
         TransferObject to = transferObjectFactory.createTransferObject();
+        //to.setCalleeClass(ExampleServerProxy.class);
+        //set class full name, for some case client can't load server class
         to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
         to.setCalleeMethod("sayHello");
         to.registerReturnType(TransferObject.DATATYPE_STRING);
@@ -141,7 +143,7 @@ public class ExampleClientProxy {
     }
 }
 ```
-创建一个TransferObjectFactory对象，设置server端的IP地址，端口号和超时时间。由TransferObjectFactory创建一个transfer object，设置被调用的类名（这里是server proxy），目标方法和返回类型。向transfer object顺序放入参数值。最后调用ServerExecutor。
+创建一个TransferObjectFactory对象，设置server端的IP地址，端口号和超时时间。由TransferObjectFactory创建一个transfer object，设置被调用类（这里是server proxy。对于某些客户端不能加载服务端代码情况下，设置被调用的包名加类名），目标方法和返回类型。向transfer object顺序放入参数值。最后调用ServerExecutor。
 
 建立服务器端Proxy。
 ```java
@@ -270,7 +272,7 @@ public class ExampleDefaultProxy extends DefaultProxy{
 Client code:
 ```java
   TransferObject to = transferObjectFactory.createTransferObject();
-  to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+  to.setCalleeClass(ExampleServerProxy.class);
   to.setCalleeMethod("sayHello");
   to.putInt(0);
   to.putString("Jim");
@@ -346,7 +348,7 @@ Client
 ```java
     public void returnExceptionTest() {
         TransferObject to = transferObjectFactory.createTransferObject();
-        to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+        to.setCalleeClass(ExampleServerProxy.class);
         to.setCalleeMethod("exceptionCall");
         to.putInt(-1);
         to.registerReturnType(TransferObject.DATATYPE_VOID);
@@ -363,7 +365,7 @@ Client Proxy
 ```java
     public Account getAccountProto (Account account) throws InvalidProtocolBufferException{
         TransferObject to = transferObjectFactory.createTransferObject();
-        to.setCalleeClass("com.qileyuan.tatala.example.proxy.ExampleServerProxy");
+        to.setCalleeClass(ExampleServerProxy.class);
         to.setCalleeMethod("getAccountProto");
         to.registerReturnType(TransferObject.DATATYPE_BYTEARRAY);
 
@@ -424,7 +426,7 @@ Server Proxy
 ```java
   String zookeeperRegistryAddress = "127.0.0.1:2181";
   TransferObjectFactory transferObjectFactory = new TransferObjectFactory(zookeeperRegistryAddress, 5000);
-  transferObjectFactory.setImplClass("com.qileyuan.tatala.example.service.ExampleManagerImpl");
+  transferObjectFactory.setImplClass(ExampleManagerImpl.class);
   ExampleManager manager = (ExampleManager)ClientProxyFactory.create(ExampleManager.class, transferObjectFactory);
   manager.sayHello(1, "Jim");
 ```
