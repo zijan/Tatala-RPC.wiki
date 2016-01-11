@@ -6,5 +6,5 @@
 6. _Zookeeper (done)_
 7. _noreturn type (done)_
 8. _Maven (done)_
-9. getImplClass
+9. _getImplClass (done)_
 10. c#
