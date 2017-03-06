@@ -2,7 +2,16 @@
 Tatala是一个简单易用的RPC中间件，并且跨语言跨平台。它将调用方法转变成字节数组（包括被调用类名，目标方法名，参数序列和返回值），在socket基础上实现客户端和服务器之间的互相通信。
 
 目前，Tatala支持Java的客户端与服务器端，和C#的客户端。
-
+## Download
+https://repo1.maven.org/maven2/com/github/zijan/tatala/
+## Maven
+```xml
+<dependency>
+	<groupId>com.github.zijan</groupId>
+	<artifactId>tatala</artifactId>
+	<version>0.3.0</version>
+</dependency>
+```
 ## 特性
 * 简单易用可以快速开发和建立网络组件
 * 跨语言跨平台
